@@ -17,7 +17,7 @@ const CONFIG = {
   instagram: "https://www.instagram.com/bluestone_fest/",
   facebook: "https://www.facebook.com/bluestonefest",
   festivalStart: "2027-07-10T14:00:00+02:00",
-  earlyBirdSoldOut: false // po vyprodání 200 ks přepněte na true
+  earlyBirdSoldOut: false // po vyprodání 200 ks za 990 Kč (nebo po 24. 12.) přepněte na true
 };
 
 const SALE_LIVE = !!CONFIG.ticketUrl && Date.now() >= new Date(CONFIG.saleStart).getTime();
@@ -139,7 +139,7 @@ function ticketHref() {
 if (SALE_LIVE) {
   const qr = document.querySelector("[data-qr]"); if (qr) qr.hidden = false;
   const href = ticketHref();
-  const price = CONFIG.earlyBirdSoldOut ? "1 059" : "990";
+  const price = CONFIG.earlyBirdSoldOut ? "1 199" : "990";
   document.querySelectorAll("[data-ticket]").forEach(a => {
     a.href = href; a.target = "_blank"; a.rel = "noopener";
     a.addEventListener("click", () => Consent.track("InitiateCheckout", { currency: "CZK" }));
@@ -155,7 +155,7 @@ if (SALE_LIVE) {
   if (su) su.style.display = "none";
   // texty, které před startem zvou k zanechání e-mailu
   const lead = document.querySelector("#vstupenky .sec__head .lead");
-  if (lead) lead.innerHTML = "Sedm kapel za cenu jednoho koncertu. Předprodej právě běží a cena v čase poroste. <strong>Kup si lístky hned.</strong>";
+  if (lead) lead.innerHTML = "Sedm kapel za cenu jednoho koncertu. Vánoční cena 990 Kč platí do 24. 12., potom lístky podraží. <strong>Kup je hned, třeba jako dárek.</strong>";
   const note = document.querySelector("#vstupenky > .wrap > .note");
   if (note) note.textContent = "Všechny ceny jsou včetně DPH. Vstupenky prodáváme přes GoOut, který si při nákupu připočítává servisní poplatek 3,5 % (u vstupenky za 990 Kč je to 35 Kč).";
   document.querySelectorAll("#faq details").forEach(d => {
