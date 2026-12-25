@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();
+for(const f of fs.readdirSync('.').filter(f=>/^h-.*\.html$/.test(f))){const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});await p.goto('file://'+__dirname+'/'+f);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);await p.screenshot({path:'bs27-'+f.slice(2,-5)+'.jpg',type:'jpeg',quality:90});await p.close();}
+for(const f of fs.readdirSync('.').filter(f=>/^o-.*\.html$/.test(f))){const p=await b.newPage({viewport:{width:720,height:1280}});await p.goto('file://'+__dirname+'/'+f);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);await p.screenshot({path:f.slice(0,-5)+'.png',omitBackground:true});await p.close();}
+await b.close();})();
